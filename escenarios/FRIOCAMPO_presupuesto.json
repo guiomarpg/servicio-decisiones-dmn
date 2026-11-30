@@ -1,0 +1,92 @@
+{
+  "titulo": "FRIOCAMPO · Presupuesto de almacenaje",
+  "modelo": "FRIOCAMPO_Almacenaje",
+  "servicio": "Presupuesto_de_almacenaje",
+  "descripcion": "Sesión 5: servicio que llaman el portal de clientes y facturación.",
+  "escenarios": [
+    {
+      "id": "E1",
+      "tipo": "Aceptación",
+      "descripcion": "Refrigerado, 10 palés, 4 días de noviembre en Sevilla",
+      "entrada": {
+        "Tipo_de_carga": "Refrigerado",
+        "Numero_de_pales": 10,
+        "Fecha_de_entrada": "2026-11-16",
+        "Fecha_de_salida": "2026-11-20",
+        "Almacen": "Sevilla"
+      },
+      "esperado": {
+        "estado": "Admitida",
+        "motivo": "Ninguno",
+        "coste": 140
+      }
+    },
+    {
+      "id": "E2",
+      "tipo": "Aceptación",
+      "descripcion": "Congelado, 15 palés, 10 días de marzo en Algeciras Puerto",
+      "entrada": {
+        "Tipo_de_carga": "Congelado",
+        "Numero_de_pales": 15,
+        "Fecha_de_entrada": "2027-03-02",
+        "Fecha_de_salida": "2027-03-12",
+        "Almacen": "Algeciras Puerto"
+      },
+      "esperado": {
+        "estado": "Admitida",
+        "motivo": "Ninguno",
+        "coste": 595
+      }
+    },
+    {
+      "id": "E3",
+      "tipo": "Frontera",
+      "descripcion": "Seco, 25 palés, entrada y salida el mismo día",
+      "entrada": {
+        "Tipo_de_carga": "Seco",
+        "Numero_de_pales": 25,
+        "Fecha_de_entrada": "2027-06-10",
+        "Fecha_de_salida": "2027-06-10",
+        "Almacen": "Córdoba"
+      },
+      "esperado": {
+        "estado": "Admitida",
+        "motivo": "Ninguno",
+        "coste": 37.5
+      }
+    },
+    {
+      "id": "E4",
+      "tipo": "Rechazo",
+      "descripcion": "Congelado, 22 palés: supera la capacidad",
+      "entrada": {
+        "Tipo_de_carga": "Congelado",
+        "Numero_de_pales": 22,
+        "Fecha_de_entrada": "2026-12-01",
+        "Fecha_de_salida": "2026-12-05",
+        "Almacen": "Granada"
+      },
+      "esperado": {
+        "estado": "Rechazada",
+        "motivo": "Capacidad superada",
+        "coste": 0
+      }
+    },
+    {
+      "id": "X1",
+      "tipo": "Contrato",
+      "descripcion": "Tipo de carga en minúscula: el motor no puede decidir",
+      "entrada": {
+        "Tipo_de_carga": "congelado",
+        "Numero_de_pales": 10,
+        "Fecha_de_entrada": "2026-11-16",
+        "Fecha_de_salida": "2026-11-20",
+        "Almacen": "Sevilla"
+      },
+      "http": 500,
+      "esperado": {
+        "mensaje": "is not allowed by the declared type"
+      }
+    }
+  ]
+}
