@@ -1,0 +1,262 @@
+{
+  "titulo": "MOVISUR · Resolución de la Actividad 1",
+  "modelo": "MOVISUR_Reserva",
+  "descripcion": "E01-E07: escenarios del CASO. B1-B8: fronteras de la corrección.",
+  "escenarios": [
+    {
+      "id": "E01",
+      "tipo": "Caso",
+      "descripcion": "CASO: Compacto, julio, aeropuerto",
+      "entrada": {
+        "Edad": 34,
+        "Categoria": "Compacto",
+        "Oficina": "Aeropuerto de Málaga",
+        "Fecha_recogida": "2027-07-15",
+        "Fecha_devolucion": "2027-07-22"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 555
+      }
+    },
+    {
+      "id": "E02",
+      "tipo": "Caso",
+      "descripcion": "CASO: Económico, febrero, conductor de 22 años",
+      "entrada": {
+        "Edad": 22,
+        "Categoria": "Económico",
+        "Oficina": "Sevilla Santa Justa",
+        "Fecha_recogida": "2027-02-05",
+        "Fecha_devolucion": "2027-02-08"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 120
+      }
+    },
+    {
+      "id": "E03",
+      "tipo": "Caso",
+      "descripcion": "CASO: Premium con 24 años",
+      "entrada": {
+        "Edad": 24,
+        "Categoria": "Premium",
+        "Oficina": "Aeropuerto de Málaga",
+        "Fecha_recogida": "2027-04-20",
+        "Fecha_devolucion": "2027-04-23"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Rechazada",
+        "Resultado_reserva.motivo": "Edad insuficiente",
+        "Resultado_reserva.precio_total": 0
+      }
+    },
+    {
+      "id": "E04",
+      "tipo": "Caso",
+      "descripcion": "CASO: SUV, septiembre, 15 días, aeropuerto",
+      "entrada": {
+        "Edad": 45,
+        "Categoria": "SUV",
+        "Oficina": "Aeropuerto de Jerez",
+        "Fecha_recogida": "2027-09-10",
+        "Fecha_devolucion": "2027-09-25"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 1080
+      }
+    },
+    {
+      "id": "E05",
+      "tipo": "Caso",
+      "descripcion": "CASO: devolución el mismo día",
+      "entrada": {
+        "Edad": 21,
+        "Categoria": "Económico",
+        "Oficina": "Córdoba Centro",
+        "Fecha_recogida": "2026-11-15",
+        "Fecha_devolucion": "2026-11-15"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 40
+      }
+    },
+    {
+      "id": "E06",
+      "tipo": "Caso",
+      "descripcion": "CASO: falla la edad y la duración; manda la edad",
+      "entrada": {
+        "Edad": 22,
+        "Categoria": "SUV",
+        "Oficina": "Granada Centro",
+        "Fecha_recogida": "2027-03-10",
+        "Fecha_devolucion": "2027-03-08"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Rechazada",
+        "Resultado_reserva.motivo": "Edad insuficiente",
+        "Resultado_reserva.precio_total": 0
+      }
+    },
+    {
+      "id": "E07",
+      "tipo": "Caso",
+      "descripcion": "CASO: 34 días",
+      "entrada": {
+        "Edad": 40,
+        "Categoria": "Compacto",
+        "Oficina": "Aeropuerto de Sevilla",
+        "Fecha_recogida": "2027-06-01",
+        "Fecha_devolucion": "2027-07-05"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Rechazada",
+        "Resultado_reserva.motivo": "Duración no válida",
+        "Resultado_reserva.precio_total": 0
+      }
+    },
+    {
+      "id": "B1",
+      "tipo": "Frontera",
+      "descripcion": "Un año por debajo de la edad mínima",
+      "entrada": {
+        "Edad": 20,
+        "Categoria": "Compacto",
+        "Oficina": "Málaga Centro",
+        "Fecha_recogida": "2027-05-03",
+        "Fecha_devolucion": "2027-05-05"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Rechazada",
+        "Resultado_reserva.motivo": "Edad insuficiente",
+        "Resultado_reserva.precio_total": 0
+      }
+    },
+    {
+      "id": "B2",
+      "tipo": "Frontera",
+      "descripcion": "Edad mínima exacta del SUV, con recargo joven",
+      "entrada": {
+        "Edad": 23,
+        "Categoria": "SUV",
+        "Oficina": "Granada Centro",
+        "Fecha_recogida": "2027-01-10",
+        "Fecha_devolucion": "2027-01-12"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 130
+      }
+    },
+    {
+      "id": "B3",
+      "tipo": "Frontera",
+      "descripcion": "25 años exactos (sin recargo) y 30 días exactos",
+      "entrada": {
+        "Edad": 25,
+        "Categoria": "Premium",
+        "Oficina": "Málaga Centro",
+        "Fecha_recogida": "2027-08-01",
+        "Fecha_devolucion": "2027-08-31"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 4800
+      }
+    },
+    {
+      "id": "B4",
+      "tipo": "Frontera",
+      "descripcion": "31 días",
+      "entrada": {
+        "Edad": 30,
+        "Categoria": "Económico",
+        "Oficina": "Cádiz Centro",
+        "Fecha_recogida": "2027-03-01",
+        "Fecha_devolucion": "2027-04-01"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Rechazada",
+        "Resultado_reserva.motivo": "Duración no válida",
+        "Resultado_reserva.precio_total": 0
+      }
+    },
+    {
+      "id": "B5",
+      "tipo": "Frontera",
+      "descripcion": "La temporada va por el mes de recogida",
+      "entrada": {
+        "Edad": 30,
+        "Categoria": "Compacto",
+        "Oficina": "Cádiz Centro",
+        "Fecha_recogida": "2027-06-30",
+        "Fecha_devolucion": "2027-07-02"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 100
+      }
+    },
+    {
+      "id": "B6",
+      "tipo": "Frontera",
+      "descripcion": "Último día de temporada media, dos recargos",
+      "entrada": {
+        "Edad": 24,
+        "Categoria": "Económico",
+        "Oficina": "Aeropuerto de Sevilla",
+        "Fecha_recogida": "2027-10-31",
+        "Fecha_devolucion": "2027-11-02"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 130
+      }
+    },
+    {
+      "id": "B7",
+      "tipo": "Frontera",
+      "descripcion": "Devolución anterior con edad válida",
+      "entrada": {
+        "Edad": 40,
+        "Categoria": "Económico",
+        "Oficina": "Córdoba Centro",
+        "Fecha_recogida": "2027-05-10",
+        "Fecha_devolucion": "2027-05-09"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Rechazada",
+        "Resultado_reserva.motivo": "Duración no válida",
+        "Resultado_reserva.precio_total": 0
+      }
+    },
+    {
+      "id": "B8",
+      "tipo": "Frontera",
+      "descripcion": "Mismo día, con los dos recargos",
+      "entrada": {
+        "Edad": 24,
+        "Categoria": "SUV",
+        "Oficina": "Aeropuerto de Jerez",
+        "Fecha_recogida": "2027-12-24",
+        "Fecha_devolucion": "2027-12-24"
+      },
+      "esperado": {
+        "Resultado_reserva.estado": "Aceptada",
+        "Resultado_reserva.motivo": "Ninguno",
+        "Resultado_reserva.precio_total": 95
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "titulo": "FRIOCAMPO · Admisión en muelle",
+  "modelo": "FRIOCAMPO_Almacenaje",
+  "servicio": "Admision_en_muelle",
+  "descripcion": "Sesión 5: servicio que llama el muelle de recepción.",
+  "escenarios": [
+    {
+      "id": "M1",
+      "tipo": "Aceptación",
+      "descripcion": "E1 en el muelle: sin almacén",
+      "entrada": {
+        "Tipo_de_carga": "Refrigerado",
+        "Numero_de_pales": 10,
+        "Fecha_de_entrada": "2026-11-16",
+        "Fecha_de_salida": "2026-11-20"
+      },
+      "esperado": {
+        "resultado": "Ninguno"
+      }
+    },
+    {
+      "id": "M2",
+      "tipo": "Rechazo",
+      "descripcion": "Congelado, 22 palés",
+      "entrada": {
+        "Tipo_de_carga": "Congelado",
+        "Numero_de_pales": 22,
+        "Fecha_de_entrada": "2026-12-01",
+        "Fecha_de_salida": "2026-12-05"
+      },
+      "esperado": {
+        "resultado": "Capacidad superada"
+      }
+    },
+    {
+      "id": "M3",
+      "tipo": "Rechazo",
+      "descripcion": "Salida anterior a la entrada",
+      "entrada": {
+        "Tipo_de_carga": "Refrigerado",
+        "Numero_de_pales": 35,
+        "Fecha_de_entrada": "2027-01-10",
+        "Fecha_de_salida": "2027-01-01"
+      },
+      "esperado": {
+        "resultado": "Estancia no válida"
+      }
+    }
+  ]
+}
